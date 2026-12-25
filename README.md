@@ -1,0 +1,76 @@
+# qsg-verify
+
+Offline SHA-256 release and checksum verifier.
+
+`qsg-verify` checks a downloaded file against an expected SHA-256 digest, or checks every entry in a standard `CHECKSUMS.txt` / `SHA256SUMS.txt` file. It runs entirely offline: no network calls, no telemetry, and no third-party packages.
+
+This repository is a standalone verification utility. It does not contain product source code.
+
+## Requirements
+
+- Python 3.8 or later for `qsg-verify.py` (standard library only: `hashlib`, `hmac`, `argparse`, `pathlib`, `sys`)
+- Bash, plus `sha256sum` or `shasum -a 256`, for `qsg-verify.sh`
+
+## Usage
+
+Verify one file against an expected digest:
+
+```bash
+python3 qsg-verify.py --file QSG-Watchdog-v1.0.1.zip --sha256 763e7ceb8b167af0b733132867a86fa98f959e770d14220912cef76930484a6a
+./qsg-verify.sh --file QSG-Watchdog-v1.0.1.zip --sha256 763e7ceb8b167af0b733132867a86fa98f959e770d14220912cef76930484a6a
+```
+
+Verify every entry in a checksum list. Relative filenames are resolved from the directory that contains the checksums file, unless `--base-dir` is set:
+
+```bash
+python3 qsg-verify.py --checksums CHECKSUMS.txt
+python3 qsg-verify.py --checksums SHA256SUMS.txt --base-dir ./release
+./qsg-verify.sh --checksums CHECKSUMS.txt --base-dir ./release
+```
+
+Supported checksum lines:
+
+- GNU text form: `<sha256>  <filename>`
+- GNU binary form: `<sha256> *<filename>`
+- BSD tagged form: `SHA256 (<filename>) = <sha256>`
+- Blank lines and lines starting with `#` are ignored
+
+Digest comparison in the Python CLI uses `hmac.compare_digest`.
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | VERIFIED — every checked file matched |
+| `1` | MISMATCH or MISSING — a digest did not match, or a listed file was not found |
+| `2` | USAGE or FORMAT ERROR — bad arguments, unreadable checksums file, or a malformed digest |
+
+## Output
+
+```text
+VERIFIED  QSG-Watchdog-v1.0.1.zip
+```
+
+```text
+MISMATCH  notes.txt
+  expected  ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+  actual    0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+RESULT    MISMATCH (1/2 verified)
+```
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## Related
+
+- Browser verifier: [https://quorumsealgroup.com/tools/](https://quorumsealgroup.com/tools/)
+- Official checksums: [https://github.com/quorumsealgroup/security-posture](https://github.com/quorumsealgroup/security-posture)
+- Readiness self-assessment: [https://quorumsealgroup.com/assessment/](https://quorumsealgroup.com/assessment/)
+- QSG Watchdog: [https://quorumsealgroup.com/watchdog/](https://quorumsealgroup.com/watchdog/)
+
+## License
+
+MIT License. Copyright (c) 2026 Quorum Seal Group. See [LICENSE](LICENSE).
