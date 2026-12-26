@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qsg-verify"
+version = "1.0.1"
+description = "Zero-dependency offline SHA-256 verifier for files and CHECKSUMS.txt / SHA256SUMS.txt lists."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.8"
+authors = [{ name = "Quorum Seal Group", email = "hello@quorumsealgroup.com" }]
+keywords = ["sha256", "checksum", "checksums", "integrity", "offline", "verification", "supply-chain", "air-gap"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+  "Topic :: System :: Archiving",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://quorumsealgroup.com"
+"Live verification demo" = "https://quorumsealgroup.com/sealsign/#live-demo"
+Source = "https://github.com/quorumsealgroup/qsg-verify"
+"CI templates" = "https://github.com/quorumsealgroup/qsg-ci-templates"
+"Homebrew tap" = "https://github.com/quorumsealgroup/homebrew-tap"
+"Security posture" = "https://github.com/quorumsealgroup/security-posture"
+
+[project.scripts]
+qsg-verify = "qsg_verify.cli:main"
+
+[tool.setuptools]
+packages = ["qsg_verify"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["__pycache__/*"]

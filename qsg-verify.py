@@ -12,7 +12,7 @@ import hmac
 import sys
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 CHUNK_SIZE = 1024 * 1024
 
 EXIT_VERIFIED = 0
