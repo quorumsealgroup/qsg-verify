@@ -6,6 +6,14 @@ Offline SHA-256 release and checksum verifier.
 
 This repository is a standalone verification utility. It does not contain product source code.
 
+## Install with Homebrew
+
+```bash
+brew install quorumsealgroup/tap/qsg-verify
+```
+
+This installs the `qsg-verify` command from the [official Homebrew tap](https://github.com/quorumsealgroup/homebrew-tap).
+
 ## Requirements
 
 - Python 3.8 or later for `qsg-verify.py` (standard library only: `hashlib`, `hmac`, `argparse`, `pathlib`, `sys`)
